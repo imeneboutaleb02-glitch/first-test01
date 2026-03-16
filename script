@@ -1,0 +1,25 @@
+import random
+
+def game():
+    number_to_guess = random.randint(1, 100)
+    attempts = 0
+    print("=== Bienvenue au jeu de devinettes ! ===")
+    print("J'ai choisi un nombre entre 1 et 100. À toi de deviner !")
+
+    while True:
+        try:
+            user_guess = int(input("Entre ton nombre : "))
+            attempts += 1
+
+            if user_guess < number_to_guess:
+                print("C'est plus ! ⬆️")
+            elif user_guess > number_to_guess:
+                print("C'est moins ! ⬇️")
+            else:
+                print(f"Félicitations ! 🎉 Tu as trouvé en {attempts} essais.")
+                break
+        except ValueError:
+            print("Oups ! Entre un nombre valide.")
+
+if __name__ == "__main__":
+    game()
